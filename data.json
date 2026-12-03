@@ -1,0 +1,657 @@
+{
+  "activities": [
+    {
+      "title": "极氪7月培训作业",
+      "startTime": "2026-07-01",
+      "endTime": "2026-07-30",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "2026-07-24",
+          "platform": "小红书",
+          "content": "naim音响的正确打开方式",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1789614484255-199",
+      "arrived": 1,
+      "arrivedTime": "2026-09-22"
+    },
+    {
+      "title": "极氪新手任务",
+      "startTime": "2026-07-28",
+      "endTime": "2026-08-20",
+      "workDays": 30,
+      "reward": "4000积分",
+      "items": [
+        {
+          "time": "2026-08-03",
+          "platform": "抖音",
+          "content": "8X纯电续航达成率",
+          "image": ""
+        },
+        {
+          "time": "2026-08-10",
+          "platform": "抖音",
+          "content": "8X一个月通勤账单",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1789614747143-597",
+      "arrived": 1,
+      "arrivedTime": "2026-09-22"
+    },
+    {
+      "title": "9月推荐购车",
+      "startTime": "2026-09-01",
+      "endTime": "2026-09-30",
+      "workDays": 30,
+      "reward": "7000积分",
+      "items": [
+        {
+          "time": "2026-09-12",
+          "platform": "其他",
+          "content": "推荐购车"
+        }
+      ],
+      "id": "a-1789615554710-103",
+      "arrived": 1,
+      "arrivedTime": "2026-09-18"
+    },
+    {
+      "title": "换8X心路历程",
+      "startTime": "2026-08-12",
+      "endTime": "2026-08-15",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "2026-08-13",
+          "platform": "抖音",
+          "content": "为什么40万买混动"
+        }
+      ],
+      "id": "a-1789625117664-818",
+      "arrived": 2,
+      "arrivedTime": "2026-09-28"
+    },
+    {
+      "title": "8X正确的打开方式",
+      "startTime": "2026-08-21",
+      "endTime": "2026-08-26",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "2026-08-25",
+          "platform": "抖音",
+          "content": "冰箱的打开方式"
+        }
+      ],
+      "id": "a-1789625759937-300",
+      "arrived": 1,
+      "arrivedTime": "2026-09-28"
+    },
+    {
+      "title": "8x秋日奖励",
+      "startTime": "2026-08-28",
+      "endTime": "2026-09-02",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "2026-08-30",
+          "platform": "抖音",
+          "content": "8x实体按键"
+        }
+      ],
+      "id": "a-1789625927000-480",
+      "arrived": 1,
+      "arrivedTime": "2026-10-15"
+    },
+    {
+      "title": "8x舒适体验",
+      "startTime": "2026-09-04",
+      "endTime": "2026-09-09",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "2026-09-08",
+          "platform": "抖音",
+          "content": "后备箱够用吗"
+        }
+      ],
+      "id": "a-1789625994224-248",
+      "arrived": 1,
+      "arrivedTime": "2026-10-15"
+    },
+    {
+      "title": "9月创作任务",
+      "startTime": "2026-09-10",
+      "endTime": "2026-09-30",
+      "workDays": 30,
+      "reward": "1700京东卡",
+      "items": [
+        {
+          "time": "2026-09-13",
+          "platform": "抖音",
+          "content": "220v插座",
+          "image": ""
+        },
+        {
+          "time": "2026-09-15",
+          "platform": "抖音",
+          "content": "露营装备",
+          "image": ""
+        },
+        {
+          "time": "2026-09-17",
+          "platform": "抖音",
+          "content": "沉浸式午休",
+          "image": ""
+        },
+        {
+          "time": "2026-09-22",
+          "platform": "抖音",
+          "content": "8x后排空间",
+          "image": ""
+        },
+        {
+          "time": "2026-09-28",
+          "platform": "抖音",
+          "content": "景德镇露营",
+          "image": ""
+        },
+        {
+          "time": "2026-09-22",
+          "platform": "抖音",
+          "content": "8X快充实测---8月新手任务补发",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1789626973194-545",
+      "arrived": 1,
+      "arrivedTime": "2026-10-26"
+    },
+    {
+      "title": "8x分享热爱",
+      "startTime": "2026-09-10",
+      "endTime": "2026-10-22",
+      "workDays": 30,
+      "reward": "16000积分",
+      "items": [
+        {
+          "time": "2026-09-10",
+          "platform": "小红书",
+          "content": "为什么领克换极氪",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/22cd3de9089049c4944f6ff5f58d8b82.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-15",
+          "platform": "小红书",
+          "content": "1万选6座值不值",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/b45ab405b16f41728ee53bee0569de5f.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-20",
+          "platform": "小红书",
+          "content": "109个实体按键",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/f1f540903b464e6b89a99266ce177622.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-28",
+          "platform": "小红书",
+          "content": "自动关天窗场景分享",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/211aa3e6a25249f3abef9ae7c820a39f.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-30",
+          "platform": "小红书",
+          "content": "假期车里秒变大床房",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/2c262400884548ba932b82192d777f87.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-10-08",
+          "platform": "小红书",
+          "content": "秋天续航新低",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/99139a3c04fd4f018cde2ec4a0cd8a41.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-10-13",
+          "platform": "小红书",
+          "content": "6座suv刚需还是伪需求",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/17f8a769a4834b1b803aef5fda4a7e5e.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-10-19",
+          "platform": "小红书",
+          "content": "试驾8x一定开运动模式",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/b9c73d56af214f7da7f393ae7b3b6dd5.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        }
+      ],
+      "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/984/zeekrlife-mp-osp/20260910/60366eb7a32a480b836c7f03afe4f0bf.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
+      "id": "a-1789627165402-76",
+      "arrived": 1,
+      "arrivedTime": "2026-11-27"
+    },
+    {
+      "title": "9月分享时氪",
+      "startTime": "2026-09-01",
+      "endTime": "2026-09-30",
+      "workDays": 30,
+      "reward": "6000积分，100京东卡",
+      "items": [
+        {
+          "time": "2026-09-21",
+          "platform": "汽车之家",
+          "content": "1万公里总结",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/3696/zeekrlife-mp-osp/20260901/383dd91b87924b8c89968bf250e48410.png?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-21",
+          "platform": "懂车帝",
+          "content": "1万公里总结",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/3696/zeekrlife-mp-osp/20260901/9fb05772a5704f29bd52fdc85fc7a068.png?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        },
+        {
+          "time": "2026-09-21",
+          "platform": "抖音",
+          "content": "空气动力学",
+          "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/3696/zeekrlife-mp-osp/20260901/d902a65608144efc874e5adc0173a169.png?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1"
+        }
+      ],
+      "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/3696/zeekrlife-mp-osp/20260901/634981af14244539b34442e144b0ad86.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
+      "id": "a-1789979818475-22442",
+      "arrived": 1,
+      "arrivedTime": "2026-10-26"
+    },
+    {
+      "title": "900V补能体验",
+      "startTime": "2026-09-24",
+      "endTime": "2026-10-11",
+      "workDays": 30,
+      "reward": "4000积分",
+      "items": [
+        {
+          "time": "2026-10-09",
+          "platform": "抖音",
+          "content": "绕远也要来极氪超充站",
+          "image": ""
+        }
+      ],
+      "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/13708/zeekrlife-mp-osp/20260928/03d84ad8e35b4d2689c6618037846fbd.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
+      "id": "a-1790568420774-20505",
+      "arrived": 1,
+      "arrivedTime": "2026-11-06"
+    },
+    {
+      "title": "10月创作任务",
+      "startTime": "2026-10-01",
+      "endTime": "2026-10-31",
+      "workDays": 30,
+      "reward": "1500京东卡",
+      "items": [
+        {
+          "time": "2026-10-13",
+          "platform": "抖音",
+          "content": "1万公里用车总结",
+          "image": ""
+        },
+        {
+          "time": "2026-10-17",
+          "platform": "抖音",
+          "content": "一镜到底6座空间",
+          "image": ""
+        },
+        {
+          "time": "2026-10-20",
+          "platform": "抖音",
+          "content": "悬架调平",
+          "image": ""
+        },
+        {
+          "time": "2026-10-26",
+          "platform": "抖音",
+          "content": "数实体按键",
+          "image": ""
+        },
+        {
+          "time": "2026-10-28",
+          "platform": "抖音",
+          "content": "即插即充教程",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1791612736088-67571",
+      "arrived": 1,
+      "arrivedTime": "2026-11-17"
+    },
+    {
+      "title": "千里路书分享",
+      "startTime": "2026-10-01",
+      "endTime": "2026-11-01",
+      "workDays": 15,
+      "reward": "50京东卡",
+      "items": [
+        {
+          "time": "2026-10-30",
+          "platform": "抖音",
+          "content": "智驾穿越闹市区",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1793586283523-30777",
+      "arrived": 1,
+      "arrivedTime": "2026-11-02"
+    },
+    {
+      "title": "千里安全第2期",
+      "startTime": "2026-11-02",
+      "endTime": "2026-11-30",
+      "workDays": 15,
+      "reward": "50京东卡",
+      "items": [
+        {
+          "time": "2026-11-03",
+          "platform": "抖音",
+          "content": "触发ELKA",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1793674158590-10001",
+      "arrived": 0,
+      "arrivedTime": ""
+    },
+    {
+      "title": "创作者第7期作业",
+      "startTime": "2026-10-29",
+      "endTime": "2026-11-02",
+      "workDays": 30,
+      "reward": "300积分",
+      "items": [
+        {
+          "time": "2026-11-02",
+          "platform": "抖音",
+          "content": "高速第一视角",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1793674857221-89888",
+      "arrived": 0
+    },
+    {
+      "title": "11月创作任务",
+      "startTime": "2026-11-01",
+      "endTime": "2026-11-30",
+      "workDays": 30,
+      "reward": "1700京东卡",
+      "items": [
+        {
+          "time": "2026-11-04",
+          "platform": "抖音",
+          "content": "馈电油耗测试",
+          "image": ""
+        },
+        {
+          "time": "2026-11-08",
+          "platform": "抖音",
+          "content": "飞坡测试",
+          "image": ""
+        },
+        {
+          "time": "2026-11-23",
+          "platform": "抖音",
+          "content": "抗横风设置",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1793777822564-52867",
+      "arrived": 0,
+      "arrivedTime": ""
+    },
+    {
+      "title": "千里路书分享第2期",
+      "startTime": "2026-11-27",
+      "endTime": "2026-12-27",
+      "workDays": 7,
+      "reward": "50京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "南京游记",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1795769170924-24252",
+      "arrived": 0,
+      "arrivedTime": ""
+    },
+    {
+      "title": "创作营12月任务",
+      "startTime": "2026-12-01",
+      "endTime": "2026-12-31",
+      "workDays": 30,
+      "reward": "600京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "保养费用",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "空调滤芯更换教程",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1796177376325-59350",
+      "arrived": 0,
+      "arrivedTime": ""
+    },
+    {
+      "title": "8x冬季用车分享",
+      "startTime": "2026-12-01",
+      "endTime": "2027-01-03",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/13708/zeekrlife-mp-osp/20261201/6c7d25a0fc0d445292953d71f6a556b3.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
+      "id": "a-1796177611257-96231",
+      "arrived": 0
+    },
+    {
+      "title": "8x趣味挑战",
+      "startTime": "2026-12-01",
+      "endTime": "2027-01-03",
+      "workDays": 30,
+      "reward": "500积分",
+      "items": [
+        {
+          "time": "",
+          "platform": "小红书",
+          "content": "外放电",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "小红书",
+          "content": "住车里",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "小红书",
+          "content": "场景工坊",
+          "image": ""
+        }
+      ],
+      "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/13708/zeekrlife-mp-osp/20261201/4e02e7cc42b94e0d983e28a2bad3c856.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
+      "id": "a-1796177917957-38063",
+      "arrived": 0
+    },
+    {
+      "title": "千里安全第3期",
+      "startTime": "2026-12-02",
+      "endTime": "2026-12-31",
+      "workDays": 15,
+      "reward": "50京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "抖音",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1796265271331-78987",
+      "arrived": 0
+    },
+    {
+      "title": "极氪8X&罗伦士传播",
+      "startTime": "2026-12-03",
+      "endTime": "2026-12-04",
+      "workDays": 30,
+      "reward": "200京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "其他",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1796277602916-11814",
+      "arrived": 0
+    }
+  ],
+  "energyRecords": [
+    {
+      "id": "e-1791969595693-63428",
+      "month": "2026-06",
+      "mileage": 2459,
+      "electricity": 691.1,
+      "cost": 178.2,
+      "slowElectricity": 532
+    },
+    {
+      "id": "e-1791969639885-32487",
+      "month": "2026-07",
+      "mileage": 2995,
+      "electricity": 787.1,
+      "cost": 264.1,
+      "slowElectricity": 780
+    },
+    {
+      "id": "e-1791969681380-77227",
+      "month": "2026-08",
+      "mileage": 2714,
+      "electricity": 681.1,
+      "cost": 171.3,
+      "slowElectricity": 511
+    },
+    {
+      "id": "e-1791969735691-94569",
+      "month": "2026-09",
+      "mileage": 4093,
+      "electricity": 1284.2,
+      "cost": 205.6,
+      "slowElectricity": 608
+    },
+    {
+      "id": "e-1793584356455-86818",
+      "month": "2026-10",
+      "mileage": 2980,
+      "electricity": 692,
+      "slowElectricity": 443,
+      "cost": 148.5
+    },
+    {
+      "id": "e-1796091526213-51450",
+      "month": "2026-11",
+      "mileage": 3801,
+      "electricity": 904.7,
+      "slowElectricity": 618.3,
+      "cost": 218.5
+    }
+  ],
+  "fuelRecords": [
+    {
+      "id": "f-1792032457088-90493",
+      "date": "2026-09-26",
+      "liters": 21.89,
+      "cost": 200
+    },
+    {
+      "id": "f-1792032432155-79096",
+      "date": "2026-09-12",
+      "liters": 11.39,
+      "cost": 95.45
+    },
+    {
+      "id": "f-1792032409418-29894",
+      "date": "2026-09-06",
+      "liters": 11.67,
+      "cost": 100
+    },
+    {
+      "id": "f-1792032388501-85999",
+      "date": "2026-08-22",
+      "liters": 12.12,
+      "cost": 95.15
+    },
+    {
+      "id": "f-1792032106687-90830",
+      "date": "2026-06-13",
+      "liters": 22.6,
+      "cost": 190.96
+    }
+  ]
+}
