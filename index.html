@@ -19,6 +19,10 @@
                 <p class="subtitle">管理活动积分与用车能耗，一站式掌握车辆数据</p>
             </div>
         </div>
+        <div class="header-actions">
+            <button class="btn-sync" v-if="hasToken" @click="syncToRemote" :disabled="syncing" title="把当前数据推送到 GitHub 仓库，多设备保持一致">{{ syncing ? '同步中…' : '同步' }}</button>
+            <button class="btn-export" @click="openSettings" title="配置 GitHub 同步 Token">设置</button>
+        </div>
     </div>
 
     <div class="page-nav">
@@ -374,10 +378,32 @@
         </div>
     </div>
 </div>
+<div class="modal-mask" :class="{ show: showSettings }" @click.self="closeSettings">
+    <div class="modal settings-modal">
+        <div class="modal-header">
+            <div class="modal-title">数据同步设置</div>
+            <button type="button" class="modal-close" @click="closeSettings" aria-label="关闭">×</button>
+        </div>
+        <div class="settings-body">
+            <p class="settings-tip">填写 GitHub Fine-grained Token 后，顶部会出现「同步」按钮：点击即把当前数据推送到仓库 mrchumo/zeekr-helper 的 data.json。任何设备打开页面都会自动拉取该数据，改完点「同步」即可保持多端一致。Token 只保存在本浏览器，不会随数据上传。</p>
+            <div class="form-group">
+                <label>GitHub Token（Fine-grained，勾选仓库 zeekr-helper，权限仅 Contents: Read and write）</label>
+                <input type="password" v-model.trim="tokenInput" placeholder="粘贴 github_pat_ 开头的 Token" autocomplete="off">
+            </div>
+            <p class="settings-status" v-if="ghToken">本机已保存 Token：{{ tokenMasked }}</p>
+        </div>
+        <div class="form-actions confirm-actions">
+            <button class="btn btn-default" @click="closeSettings">关闭</button>
+            <button class="btn btn-default" @click="verifyToken" :disabled="verifying">{{ verifying ? '验证中…' : '验证Token' }}</button>
+            <button class="btn btn-primary" @click="saveToken">保存</button>
+        </div>
+    </div>
+</div>
 <div class="gallery-overlay" :class="{ show: galleryVisible }" @click.self="closeGallery">
     <button class="gallery-close" @click="closeGallery">×</button>
     <img v-if="gallerySrc" :src="gallerySrc" class="gallery-img">
 </div>
+<div class="toast" v-if="toast">{{ toast }}</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/zh.js"></script>
@@ -486,28 +512,63 @@
     new Vue({
         el: '#app',
         data: {
+            // 当前页面：'activity'=活动统计页，'energy'=行程能耗页
             currentPage: 'activity',
+            // 活动列表（首次打开无本地数据时使用内置演示数据）
             activities: [],
+            // 能耗行程记录列表（每月一条）
             energyRecords: [],
             // 里程基数：2026-10-10 核对补录的历史里程缺口（车辆表显13120km，其中10月未完736km不计，数据缺口123km）
             energyBaseMileage: 123,
+            // 能耗表单：month月份 mileage里程(km) electricity总电量(度) slowElectricity慢充电量(度) cost电费(元)
             energyForm: { month: '', mileage: '', electricity: '', slowElectricity: '', cost: '' },
+            // 正在编辑的能耗记录ID（null=新增模式）
             energyEditingId: null,
+            // 加油记录列表
             fuelRecords: [],
+            // 加油记录弹窗是否显示
             fuelModalVisible: false,
+            // 正在行内编辑的加油记录ID（null=无编辑，'new'=新增行）
             fuelEditingId: null,
+            // 加油行内表单：date加油日期 liters升数(L) cost费用(元)
             fuelForm: { date: '', liters: '', cost: '' },
+            // 活动列表筛选状态：all全部/pending待到账/delay已延期/done已到账
             currentFilter: 'all',
+            // 活动新增/编辑弹窗是否显示
             modalVisible: false,
+            // 能耗新增/编辑弹窗是否显示
             energyModalVisible: false,
+            // 删除等二次确认弹窗是否显示
             confirmVisible: false,
+            // 确认弹窗标题
             confirmTitle: '确认操作',
+            // 确认弹窗正文
             confirmText: '',
+            // 确认弹窗回调（点「确认」后执行）
             confirmCallback: null,
+            // 正在编辑的活动ID（空串=新增模式）
             editingId: '',
+            // 活动表单：title标题 reward奖励内容 startTime/endTime活动起止日期 workDays到账工作日 items提交内容明细 image活动图片
             form: { title: '', reward: '', startTime: '', endTime: '', workDays: 30, items: [], image: '' },
+            // 图片大图预览是否显示
             galleryVisible: false,
-            gallerySrc: ''
+            // 大图预览的图片地址
+            gallerySrc: '',
+            // ===== GitHub 数据同步（仓库 data.json 为多端共享数据源）=====
+            // 设置弹窗是否显示
+            showSettings: false,
+            // 设置弹窗中的 Token 输入框内容
+            tokenInput: '',
+            // 本机已保存的 GitHub Token
+            ghToken: '',
+            // 是否已保存 Token（控制顶部「同步」按钮显隐）
+            hasToken: false,
+            // 同步推送进行中（禁用按钮防重复提交）
+            syncing: false,
+            // Token 验证请求进行中
+            verifying: false,
+            // toast 提示文案（空串时不显示）
+            toast: ''
         },
         computed: {
             // 过滤并排序活动列表（按开始时间排序，根据当前筛选状态过滤）
@@ -602,10 +663,19 @@
                 const sl = Number(this.energyForm.slowElectricity);
                 if (this.energyForm.electricity === '' || this.energyForm.slowElectricity === '' || isNaN(t) || isNaN(sl)) return null;
                 return (t - sl).toFixed(1);
+            },
+            // Token 脱敏显示（保留前 10 位与后 4 位）
+            tokenMasked() {
+                const t = this.ghToken;
+                if (!t) return '';
+                if (t.length <= 16) return t.slice(0, 6) + '…';
+                return t.slice(0, 10) + '…' + t.slice(-4);
             }
         },
         created() {
+            // 初始化非响应式实例属性：本地存储键名
             this.STORAGE_KEY = 'zeker_activity_data_v3';
+            // 2026年法定节假日集合（用于工作日计算）
             this.HOLIDAY_SET = new Set([
                 '2026-01-01','2026-01-02','2026-01-03',
                 '2026-02-15','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-20','2026-02-21','2026-02-22','2026-02-23',
@@ -615,14 +685,24 @@
                 '2026-09-25','2026-09-26','2026-09-27',
                 '2026-10-01','2026-10-02','2026-10-03','2026-10-04','2026-10-05','2026-10-06','2026-10-07'
             ]);
+            // 2026年调休补班日集合（周末但计为工作日）
             this.WORKDAY_SET = new Set([
                 '2026-01-04','2026-02-14','2026-02-28','2026-05-09','2026-09-20','2026-10-10'
             ]);
             this.ENERGY_KEY = 'zeekr_energy_data_v1';
-            this.energyRecords = this.loadEnergyData();
             this.FUEL_KEY = 'zeekr_fuel_data_v1';
+            // 从 localStorage 加载三组本机数据
+            this.energyRecords = this.loadEnergyData();
             this.fuelRecords = this.loadFuelData();
             this.activities = this.loadData();
+            // GitHub 同步初始化：读取本机 Token 与上次同步状态，然后拉取远端 data.json
+            this.GH_API = 'https://api.github.com/repos/mrchumo/zeekr-helper/contents/data.json';
+            try { this.ghToken = localStorage.getItem('zeekr_gh_token') || ''; } catch (e) { this.ghToken = ''; }
+            this.hasToken = !!this.ghToken;
+            this._remoteSha = null;
+            this._syncState = null;
+            try { this._syncState = JSON.parse(localStorage.getItem('zeekr_sync_state')) || null; } catch (e) { this._syncState = null; }
+            this.fetchRemote();
         },
         methods: {
             // 将日期对象格式化为 YYYY-MM-DD 字符串
@@ -731,6 +811,190 @@
             // 保存活动数据到localStorage
             saveData() {
                 try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.activities)); } catch (e) {}
+            },
+            // ===== GitHub 数据同步 =====
+            // 简易提示条：3.5 秒自动消失
+            showMsg(msg) {
+                this.toast = msg;
+                clearTimeout(this._toastTimer);
+                this._toastTimer = setTimeout(() => { this.toast = ''; }, 3500);
+            },
+            // UTF-8 安全的 base64 编码（推送 data.json 用）
+            utf8ToB64(str) {
+                return btoa(unescape(encodeURIComponent(str)));
+            },
+            // UTF-8 安全的 base64 解码（GitHub 返回的 base64 含换行，需先去除空白）
+            b64ToUtf8(b64) {
+                return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ''))));
+            },
+            // 计算三组数据的指纹（djb2 哈希），用于判断本机数据相对上次同步是否有改动
+            dataHash() {
+                const str = JSON.stringify([this.activities, this.energyRecords, this.fuelRecords]);
+                let h = 5381;
+                for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+                return (h >>> 0).toString(16);
+            },
+            // 记录「最后一次同步」的远端 sha 与当时本机数据指纹
+            saveSyncState(sha) {
+                this._syncState = { sha: sha, hash: this.dataHash() };
+                try { localStorage.setItem('zeekr_sync_state', JSON.stringify(this._syncState)); } catch (e) {}
+            },
+            // 拉取远端 data.json（免认证），成功后按冲突规则决定是否应用到本机
+            fetchRemote() {
+                fetch(this.GH_API, { headers: { 'Accept': 'application/vnd.github+json' } })
+                    .then(res => {
+                        if (res.status === 404) return null; // 仓库还没有 data.json（尚未首次同步）
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(json => {
+                        if (!json || typeof json.content !== 'string') return;
+                        this._remoteSha = json.sha || null;
+                        let payload = null;
+                        try { payload = JSON.parse(this.b64ToUtf8(json.content)); } catch (e) { payload = null; }
+                        if (!payload || !Array.isArray(payload.activities)) {
+                            this.showMsg('远端 data.json 格式异常，已保留本机数据');
+                            return;
+                        }
+                        this.applyRemote(payload, this._remoteSha);
+                    })
+                    .catch(() => {}); // 网络失败：静默保留本机草稿
+            },
+            // 冲突规则：远端没变→保留本机草稿；本机无未同步改动→应用远端；
+            // 两边都改过→保留本机并提示（由用户点「同步」决定覆盖方向），绝不静默丢数据
+            applyRemote(payload, sha) {
+                const st = this._syncState;
+                if (st && st.sha === sha) return; // 远端与上次同步一致：保留本机（可能含未同步编辑）
+                let hasLocalReal = false;
+                try {
+                    hasLocalReal = !!(localStorage.getItem(this.STORAGE_KEY) || localStorage.getItem(this.ENERGY_KEY) || localStorage.getItem(this.FUEL_KEY));
+                } catch (e) {}
+                if (!st || !hasLocalReal || st.hash === this.dataHash()) {
+                    // 本机没有未同步的修改（或本机为空/首次使用）：安全应用远端数据
+                    this.activities = payload.activities;
+                    this.energyRecords = Array.isArray(payload.energyRecords) ? payload.energyRecords : [];
+                    this.fuelRecords = Array.isArray(payload.fuelRecords) ? payload.fuelRecords : [];
+                    this.saveData();
+                    this.saveEnergyData();
+                    this.saveFuelData();
+                    this.saveSyncState(sha);
+                    return;
+                }
+                this.showMsg('远端数据有更新，本机也有未同步的修改。点「同步」可用本机数据覆盖远端');
+            },
+            // 同步：把当前数据通过 GitHub Contents API 推送为仓库 data.json
+            syncToRemote() {
+                if (this.syncing) return;
+                if (!this.ghToken) {
+                    this.openSettings();
+                    this.showMsg('请先在设置中填写 GitHub Token');
+                    return;
+                }
+                // 防呆：尚未加载到远端数据时，禁止把内置演示数据推上去覆盖真实数据
+                const isUntouchedSeed = this.activities.length > 0 && this.activities.every(a => String(a.id || '').indexOf('seed-') === 0);
+                if (isUntouchedSeed) {
+                    this.showMsg('当前是演示数据，请先添加或编辑自己的数据后再同步');
+                    return;
+                }
+                this.syncing = true;
+                this.doPush(true);
+            },
+            // 推送数据到 GitHub（allowRetry=true 允许在 sha 冲突时自动重试一次）
+            doPush(allowRetry) {
+                const payload = {
+                    activities: this.activities,
+                    energyRecords: this.energyRecords,
+                    fuelRecords: this.fuelRecords
+                };
+                const body = {
+                    message: '更新用车数据 ' + this.todayStr(),
+                    content: this.utf8ToB64(JSON.stringify(payload, null, 2))
+                };
+                if (this._remoteSha) body.sha = this._remoteSha; // 首次创建文件时省略 sha
+                fetch(this.GH_API, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': 'Bearer ' + this.ghToken,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                }).then(res => {
+                    if (res.status === 401) return Promise.reject({ code: 401 });
+                    if ((res.status === 409 || res.status === 422) && allowRetry) return Promise.reject({ code: 'conflict' });
+                    if (!res.ok) return Promise.reject({ code: res.status });
+                    return res.json();
+                }).then(json => {
+                    this._remoteSha = (json.content && json.content.sha) || this._remoteSha;
+                    this.saveSyncState(this._remoteSha);
+                    this.syncing = false;
+                    this.showMsg('同步成功');
+                }).catch(err => {
+                    if (err && err.code === 'conflict') {
+                        // 远端已被其他设备更新（sha 过期）：取最新 sha 后以本机为准自动重试一次
+                        fetch(this.GH_API, { headers: { 'Accept': 'application/vnd.github+json' } })
+                            .then(res => (res.ok ? res.json() : null))
+                            .then(json => {
+                                this._remoteSha = (json && json.sha) || null; // 文件若被删除则重新创建
+                                this.doPush(false);
+                            })
+                            .catch(() => {
+                                this.syncing = false;
+                                this.showMsg('同步失败：无法获取远端最新版本');
+                            });
+                    } else if (err && err.code === 401) {
+                        this.syncing = false;
+                        this.showMsg('Token 无效或已过期，请到设置中更新');
+                        this.openSettings();
+                    } else if (err && err.code === 403) {
+                        this.syncing = false;
+                        this.showMsg('Token 权限不足：需要该仓库 Contents 读写权限');
+                    } else if (err && err.code === 404) {
+                        this.syncing = false;
+                        this.showMsg('Token 无法访问 mrchumo/zeekr-helper 仓库');
+                    } else {
+                        this.syncing = false;
+                        this.showMsg('同步失败：' + ((err && err.message) || '网络错误'));
+                    }
+                });
+            },
+            // 打开设置弹窗（回显本机已保存的 Token）
+            openSettings() {
+                this.tokenInput = this.ghToken || '';
+                this.showSettings = true;
+            },
+            // 关闭设置弹窗
+            closeSettings() {
+                this.showSettings = false;
+            },
+            // 保存 Token 到本机（仅存本浏览器 localStorage，不会随数据上传）
+            saveToken() {
+                const t = (this.tokenInput || '').trim();
+                try {
+                    if (t) localStorage.setItem('zeekr_gh_token', t);
+                    else localStorage.removeItem('zeekr_gh_token');
+                } catch (e) {}
+                this.ghToken = t;
+                this.hasToken = !!t;
+                this.showMsg(t ? 'Token 已保存' : 'Token 已清除');
+            },
+            // 验证 Token：请求仓库信息确认有效且有权限
+            verifyToken() {
+                const t = (this.tokenInput || '').trim();
+                if (!t) { this.showMsg('请先填写 Token'); return; }
+                this.verifying = true;
+                fetch('https://api.github.com/repos/mrchumo/zeekr-helper', {
+                    headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' }
+                }).then(res => {
+                    this.verifying = false;
+                    if (res.status === 200) this.showMsg('Token 有效，可以同步');
+                    else if (res.status === 401) this.showMsg('Token 无效，请检查后重试');
+                    else if (res.status === 404) this.showMsg('Token 无法访问该仓库（检查仓库权限）');
+                    else this.showMsg('验证失败：HTTP ' + res.status);
+                }).catch(() => {
+                    this.verifying = false;
+                    this.showMsg('验证失败：网络错误');
+                });
             },
             // 获取活动到账状态（done已到账/delay_done延期到账/delay已延期/pending待到账）
             getStatus(item) {
@@ -887,7 +1151,7 @@
                 const it = this.form.items.find(x => x._uid === uid);
                 if (it) it.time = v;
             },
-            // 提交表单（校验+保存活动数据+清理已删除图片）
+            // 提交活动表单：校验必填项，过滤空明细后新增或更新活动并保存
             submitForm() {
                 const items = this.form.items
                     .filter(it => (it.time || it.content || it.platform))
@@ -1448,6 +1712,55 @@
     }
     .page-nav-btn:hover { border-color: #f76400; color: #f76400; }
     .page-nav-btn.active { background: #f76400; color: #fff; border-color: #f76400; }
+    .btn-export {
+        padding: 8px 18px;
+        border-radius: 8px;
+        border: 1px solid #f76400;
+        background: #fff;
+        color: #f76400;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: inherit;
+        font-weight: 500;
+        flex-shrink: 0;
+        transition: all 0.2s;
+    }
+    .btn-export:hover { background: #f76400; color: #fff; }
+    .header-actions { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
+    .btn-sync {
+        padding: 8px 18px;
+        border-radius: 8px;
+        border: 1px solid #f76400;
+        background: #f76400;
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: inherit;
+        font-weight: 500;
+        flex-shrink: 0;
+        transition: all 0.2s;
+    }
+    .btn-sync:hover { background: #e05a00; border-color: #e05a00; }
+    .btn-sync:disabled { opacity: 0.6; cursor: default; }
+    .toast {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(38, 38, 38, 0.92);
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 10001;
+        max-width: 86vw;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .settings-modal { max-width: 460px; }
+    .settings-body { padding: 24px 24px 0; }
+    .settings-tip { font-size: 13px; color: #909399; line-height: 1.7; margin-bottom: 16px; }
+    .settings-status { font-size: 13px; color: #67c23a; margin-top: 12px; }
     .summary-item .unit { font-size: 12px; font-weight: 400; color: #909399; margin-left: 3px; }
     .fab-add {
         position: fixed;
