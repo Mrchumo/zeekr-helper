@@ -561,15 +561,16 @@
       "reward": "200京东卡",
       "items": [
         {
-          "time": "",
+          "time": "2026-12-03",
           "platform": "其他",
-          "content": "",
+          "content": "罗伦士给极氪点赞",
           "image": ""
         }
       ],
       "image": "",
       "id": "a-1796277602916-11814",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     }
   ],
   "energyRecords": [
