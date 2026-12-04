@@ -571,6 +571,30 @@
       "id": "a-1796277602916-11814",
       "arrived": 0,
       "arrivedTime": ""
+    },
+    {
+      "title": "懂车帝专项",
+      "startTime": "2026-12-04",
+      "endTime": "2026-12-20",
+      "workDays": 30,
+      "reward": "3000积分",
+      "items": [
+        {
+          "time": "",
+          "platform": "懂车帝",
+          "content": "用车分享",
+          "image": ""
+        },
+        {
+          "time": "",
+          "platform": "懂车帝",
+          "content": "口碑",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1796370474429-63087",
+      "arrived": 0
     }
   ],
   "energyRecords": [
