@@ -643,7 +643,7 @@
       "month": "2026-11",
       "mileage": 3801,
       "electricity": 904.7,
-      "slowElectricity": 618.3,
+      "slowElectricity": 648,
       "cost": 218.5
     }
   ],
