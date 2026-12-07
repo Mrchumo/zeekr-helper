@@ -58,14 +58,6 @@
     </div>
 
     <div class="card">
-        <div class="toolbar">
-            <div class="filter-bar">
-                <button class="filter-btn" :class="{ active: currentFilter==='all' }" @click="setFilter('all')">全部</button>
-                <button class="filter-btn" :class="{ active: currentFilter==='pending' }" @click="setFilter('pending')">待到账</button>
-                <button class="filter-btn" :class="{ active: currentFilter==='delay' }" @click="setFilter('delay')">已延期</button>
-                <button class="filter-btn" :class="{ active: currentFilter==='done' }" @click="setFilter('done')">已到账</button>
-            </div>
-        </div>
         <div class="table-wrap">
             <table>
                 <thead>
@@ -82,6 +74,9 @@
                 <tbody>
                     <tr v-if="filteredList.length === 0">
                         <td colspan="7" class="empty">暂无数据，点击右上角「提交活动」添加</td>
+                    </tr>
+                    <tr v-if="historyCollapse.ids.length" class="collapse-bar" @click="historyCollapsed = !historyCollapsed" :title="historyCollapsed ? '展开最早未到账活动之前的已到账历史活动' : '折叠最早未到账活动之前的已到账历史活动'">
+                        <td colspan="7"><span class="collapse-bar-inner">{{ historyCollapsed ? '▸ 展开已到账的历史活动（' + historyCollapse.ids.length + '个）' : '▾ 折叠已到账的历史活动（' + historyCollapse.ids.length + '个）' }}</span></td>
                     </tr>
                     <tr v-for="item in filteredList" :key="item.id" :id="'row-' + item.id" :class="rowClass(item)">
                         <td class="activity-title">
@@ -532,8 +527,8 @@
             fuelEditingId: null,
             // 加油行内表单：date加油日期 liters升数(L) cost费用(元)
             fuelForm: { date: '', liters: '', cost: '' },
-            // 活动列表筛选状态：all全部/pending待到账/delay已延期/done已到账
-            currentFilter: 'all',
+            // 是否折叠“最早未到账活动”之前的已到账历史活动（默认折叠，可通过折叠条展开）
+            historyCollapsed: true,
             // 活动新增/编辑弹窗是否显示
             modalVisible: false,
             // 能耗新增/编辑弹窗是否显示
@@ -571,19 +566,17 @@
             toast: ''
         },
         computed: {
-            // 过滤并排序活动列表（按开始时间排序，根据当前筛选状态过滤）
+            // 排序活动列表（按开始时间排序；折叠历史时隐藏已折叠活动）
             filteredList() {
                 let list = this.activities.slice().sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
-                if (this.currentFilter !== 'all') {
-                    if (this.currentFilter === 'done') {
-                        list = list.filter(a => { const st = this.getStatus(a); return st === 'done' || st === 'delay_done'; });
-                    } else {
-                        list = list.filter(a => this.getStatus(a) === this.currentFilter);
-                    }
+                if (this.historyCollapsed) {
+                    // 折叠模式下隐藏最早未到账活动之前的已到账历史活动
+                    const hidden = new Set(this.historyCollapse.ids);
+                    list = list.filter(a => !hidden.has(a.id));
                 }
                 return list;
             },
-            // 统计各状态活动数量，并累计已到账活动的总积分与总京东卡（从奖励文本截取数字）
+            // 统计各状态活动数量，并累计已到账活动的总积分与总京东卡（从奖励文本截取数字；待到账不含提交未完成的活动）
             summary() {
                 const s = { total: this.activities.length, done: 0, pending: 0, delay: 0, donePoints: 0, doneEcard: 0 };
                 this.activities.forEach(a => {
@@ -594,9 +587,17 @@
                         s.doneEcard += this.extractEcard(a.reward);
                     }
                     else if (st === 'delay') s.delay++;
-                    else s.pending++;
+                    else if (!this.hasUnsubmitted(a)) s.pending++;
                 });
                 return s;
+            },
+            // 历史折叠分析：按开始时间排序找到“最早未到账的活动”，其之前的活动都视为可折叠的历史活动
+            // （之前的活动必然已到账，否则更早的未到账活动会成为边界）
+            historyCollapse() {
+                const list = this.activities.slice().sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+                const idx = list.findIndex(a => { const st = this.getStatus(a); return st !== 'done' && st !== 'delay_done'; });
+                if (idx <= 0) return { ids: [] };
+                return { ids: list.slice(0, idx).map(a => a.id) };
             },
             // 计算表单中预计到账日期（结束日期+工作日数）
             expectedDate() {
@@ -1006,6 +1007,10 @@
                 if (this.todayStr() > this.expectedDateItem(item)) return 'delay';
                 return 'pending';
             },
+            // 判断活动是否有未提交完成的明细（存在提交时间未填写的明细行）
+            hasUnsubmitted(item) {
+                return !!(item.items && item.items.some(it => !it.time));
+            },
             // 从奖励文本中截取积分数值（支持多项如"3000积分，500积分"自动叠加，无匹配返回0）
             extractPoints(text) {
                 const ms = (text || '').match(/\d+(?:\.\d+)?\s*积分/g) || [];
@@ -1053,8 +1058,6 @@
             platformClass(pf) {
                 return ({ '抖音': 'platform-douyin', '小红书': 'platform-xhs', '汽车之家': 'platform-autohome', '懂车帝': 'platform-dcd' })[pf] || 'platform-other';
             },
-            // 设置当前筛选状态
-            setFilter(f) { this.currentFilter = f; },
             // 切换活动到账状态（标记到账/取消标记，超期标记为延期到账）
             toggleArrived(item) {
                 if (item.arrived == 1 || item.arrived == 2) {
@@ -1069,9 +1072,6 @@
             },
             // 滚动跳转到列表页对应活动行
             scrollToRow(id) {
-                if (this.currentFilter !== 'all') {
-                    this.currentFilter = 'all';
-                }
                 this.$nextTick(() => {
                     var el = document.getElementById('row-' + id);
                     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1579,22 +1579,6 @@
     .btn-default { background: #f0f2f5; color: #606266; }
     .btn-default:hover { background: #e6e8eb; }
 
-    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 12px; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-        padding: 6px 14px;
-        border-radius: 20px;
-        border: 1px solid #dcdfe6;
-        background: #fff;
-        cursor: pointer;
-        font-size: 13px;
-        font-family: inherit;
-        color: #606266;
-        transition: all 0.2s;
-    }
-    .filter-btn:hover { border-color: #f76400; color: #f76400; }
-    .filter-btn.active { background: #f76400; color: #fff; border-color: #f76400; }
-
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
@@ -1696,6 +1680,11 @@
     .btn-sm.danger:hover { background: #e74c3c; color: #fff; }
 
     .empty { text-align: center; padding: 48px 0; color: #c0c4cc; font-size: 14px; }
+
+    .collapse-bar { cursor: pointer; }
+    .collapse-bar td { padding: 6px 8px; background: #fff7f0; border-bottom: 1px solid #ffe3cc; }
+    .collapse-bar:hover td { background: #ffefe0; }
+    .collapse-bar-inner { color: #f76400; font-size: 12px; font-weight: 500; user-select: none; }
 
     .page-nav { display: flex; gap: 8px; margin-bottom: 12px; }
     .page-nav-btn {
