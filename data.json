@@ -367,8 +367,8 @@
       ],
       "image": "",
       "id": "a-1793674158590-10001",
-      "arrived": 0,
-      "arrivedTime": ""
+      "arrived": 1,
+      "arrivedTime": "2026-12-07"
     },
     {
       "title": "创作者第7期作业",
@@ -513,9 +513,9 @@
       "reward": "500积分",
       "items": [
         {
-          "time": "",
+          "time": "2026-12-07",
           "platform": "小红书",
-          "content": "外放电",
+          "content": "车内午休体验",
           "image": ""
         },
         {
@@ -533,7 +533,8 @@
       ],
       "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/13708/zeekrlife-mp-osp/20261201/4e02e7cc42b94e0d983e28a2bad3c856.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
       "id": "a-1796177917957-38063",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     },
     {
       "title": "千里安全第3期",
@@ -580,9 +581,9 @@
       "reward": "3000积分",
       "items": [
         {
-          "time": "",
+          "time": "2026-12-07",
           "platform": "懂车帝",
-          "content": "用车分享",
+          "content": "冬日实际续航",
           "image": ""
         },
         {
@@ -594,7 +595,8 @@
       ],
       "image": "",
       "id": "a-1796370474429-63087",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     }
   ],
   "energyRecords": [
