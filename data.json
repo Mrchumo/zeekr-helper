@@ -497,13 +497,14 @@
         {
           "time": "",
           "platform": "抖音",
-          "content": "",
+          "content": "预约计划",
           "image": ""
         }
       ],
       "image": "https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/13708/zeekrlife-mp-osp/20261201/6c7d25a0fc0d445292953d71f6a556b3.jpg?x-oss-process=image/resize,w_780,m_lfit/format,webp/ignore-error,1",
       "id": "a-1796177611257-96231",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     },
     {
       "title": "8x趣味挑战",
@@ -597,6 +598,24 @@
       "id": "a-1796370474429-63087",
       "arrived": 0,
       "arrivedTime": ""
+    },
+    {
+      "title": "极氪百万销量传播",
+      "startTime": "2026-12-09",
+      "endTime": "2026-12-14",
+      "workDays": 30,
+      "reward": "200京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "其他",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1796803574699-27944",
+      "arrived": 0
     }
   ],
   "energyRecords": [
