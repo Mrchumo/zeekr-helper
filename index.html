@@ -333,6 +333,7 @@
                                 <select v-model="it.platform">
                                     <option value="抖音">抖音</option>
                                     <option value="小红书">小红书</option>
+                                    <option value="视频号">视频号</option>
                                     <option value="汽车之家">汽车之家</option>
                                     <option value="懂车帝">懂车帝</option>
                                     <option value="其他">其他</option>
@@ -1056,7 +1057,7 @@
             },
             // 获取平台标签的样式类名
             platformClass(pf) {
-                return ({ '抖音': 'platform-douyin', '小红书': 'platform-xhs', '汽车之家': 'platform-autohome', '懂车帝': 'platform-dcd' })[pf] || 'platform-other';
+                return ({ '抖音': 'platform-douyin', '小红书': 'platform-xhs', '视频号': 'platform-sph', '汽车之家': 'platform-autohome', '懂车帝': 'platform-dcd' })[pf] || 'platform-other';
             },
             // 切换活动到账状态（标记到账/取消标记，超期标记为延期到账）
             toggleArrived(item) {
@@ -1932,6 +1933,7 @@
     }
     .platform-douyin { background: #1a1a1a; color: #fff; }
     .platform-xhs { background: #ff2442; color: #fff; }
+    .platform-sph { background: #07c160; color: #fff; }
     .platform-autohome { background: #2c7bf0; color: #fff; }
     .platform-dcd { background: #ffc300; color: #1a1a1a; }
     .platform-other { background: #909399; color: #fff; }
