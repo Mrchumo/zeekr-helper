@@ -564,7 +564,7 @@
       "items": [
         {
           "time": "2026-12-03",
-          "platform": "其他",
+          "platform": "视频号",
           "content": "罗伦士给极氪点赞",
           "image": ""
         }
@@ -608,14 +608,15 @@
       "items": [
         {
           "time": "",
-          "platform": "其他",
+          "platform": "视频号",
           "content": "",
           "image": ""
         }
       ],
       "image": "",
       "id": "a-1796803574699-27944",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     }
   ],
   "energyRecords": [
