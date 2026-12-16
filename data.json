@@ -618,6 +618,24 @@
       "id": "a-1796803574699-27944",
       "arrived": 0,
       "arrivedTime": ""
+    },
+    {
+      "title": "极氪北京智驾险",
+      "startTime": "2026-12-15",
+      "endTime": "2026-12-20",
+      "workDays": 30,
+      "reward": "200京东卡",
+      "items": [
+        {
+          "time": "",
+          "platform": "视频号",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1797387463367-38220",
+      "arrived": 0
     }
   ],
   "energyRecords": [
