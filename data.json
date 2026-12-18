@@ -627,15 +627,16 @@
       "reward": "200京东卡",
       "items": [
         {
-          "time": "",
+          "time": "2026-12-18",
           "platform": "视频号",
-          "content": "",
+          "content": "极氪智驾险北京试点来了",
           "image": ""
         }
       ],
       "image": "",
       "id": "a-1797387463367-38220",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     }
   ],
   "energyRecords": [
