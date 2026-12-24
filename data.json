@@ -637,6 +637,24 @@
       "id": "a-1797387463367-38220",
       "arrived": 0,
       "arrivedTime": ""
+    },
+    {
+      "title": "极氪001蝙蝠战车",
+      "startTime": "2026-12-23",
+      "endTime": "2026-12-27",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "",
+          "platform": "视频号",
+          "content": "",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1798007800659-57085",
+      "arrived": 0
     }
   ],
   "energyRecords": [
