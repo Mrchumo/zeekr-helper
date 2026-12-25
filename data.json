@@ -646,15 +646,16 @@
       "reward": "2000积分",
       "items": [
         {
-          "time": "",
+          "time": "2026-12-25",
           "platform": "视频号",
-          "content": "",
+          "content": "001蝙蝠侠彩蛋有几个",
           "image": ""
         }
       ],
       "image": "",
       "id": "a-1798007800659-57085",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     }
   ],
   "energyRecords": [
