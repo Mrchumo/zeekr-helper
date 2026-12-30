@@ -546,15 +546,16 @@
       "reward": "50京东卡",
       "items": [
         {
-          "time": "",
-          "platform": "抖音",
-          "content": "",
+          "time": "2026-12-30",
+          "platform": "小红书",
+          "content": "aeb触发",
           "image": ""
         }
       ],
       "image": "",
       "id": "a-1796265271331-78987",
-      "arrived": 0
+      "arrived": 0,
+      "arrivedTime": ""
     },
     {
       "title": "极氪8X&罗伦士传播",
