@@ -436,8 +436,8 @@
       ],
       "image": "",
       "id": "a-1795769170924-24252",
-      "arrived": 0,
-      "arrivedTime": ""
+      "arrived": 1,
+      "arrivedTime": "2026-12-31"
     },
     {
       "title": "创作营12月任务",
@@ -657,6 +657,24 @@
       "id": "a-1798007800659-57085",
       "arrived": 0,
       "arrivedTime": ""
+    },
+    {
+      "title": "元旦彩蛋",
+      "startTime": "2026-12-31",
+      "endTime": "2027-01-03",
+      "workDays": 30,
+      "reward": "2000积分",
+      "items": [
+        {
+          "time": "",
+          "platform": "小红书",
+          "content": "彩蛋",
+          "image": ""
+        }
+      ],
+      "image": "",
+      "id": "a-1798684049684-67491",
+      "arrived": 0
     }
   ],
   "energyRecords": [
